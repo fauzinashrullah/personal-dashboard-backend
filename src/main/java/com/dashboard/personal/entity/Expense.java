@@ -6,16 +6,17 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "task")
+@Table(name = "expense")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Task {
+public class Expense {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,20 +29,21 @@ public class Task {
     @Column(nullable = false, length = 200)
     private String title;
 
+    @Column(nullable = false, length = 200)
+    private Integer quantity;
+
+    @Column(nullable = false, length = 200)
+    private BigDecimal amount;
+
     @Column(length = 2000)
-    private String description;
+    private String note;
 
     @Enumerated(EnumType.STRING)
-    @Builder.Default
     @Column(nullable = false, length = 20)
-    private TaskStatus status = TaskStatus.TODO;
+    private Category category;
 
-    @Enumerated(EnumType.STRING)
-    @Builder.Default
-    @Column(nullable = false, length = 20)
-    private Priority priority = Priority.MEDIUM;
-
-    private LocalDate dueDate;
+    @Column(nullable = false)
+    private LocalDate expenseDate;
 
     @Builder.Default
     @Column(nullable = false, updatable = false)
@@ -49,6 +51,5 @@ public class Task {
 
     private Instant updatedAt;
 
-    public enum TaskStatus { TODO, IN_PROGRESS, DONE }
-    public enum Priority { LOW, MEDIUM, HIGH }
+    public enum Category { KEBUTUHAN, MAKAN, JAJAN, HIGH_VALUE, WEARABLE, HOUSEHOLD, OPERASIONAL, MAINTENANCE, MODIFIKASI }
 }
