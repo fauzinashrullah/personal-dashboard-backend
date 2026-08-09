@@ -11,6 +11,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -20,8 +23,14 @@ public class ExpenseService {
     private final ExpenseRepository expenseRepository;
 
     @Transactional(readOnly = true)
-    public List<ExpenseResponse> getExpenses(Long userId) {
-        return expenseRepository.findByOwnerIdOrderByCreatedAtDesc(userId)
+    public List<ExpenseResponse> getExpenses(Long userId, int year, int month) {
+        
+        YearMonth yearMonth = YearMonth.of(year, month);
+
+        LocalDate startDate = yearMonth.atDay(1);
+        LocalDate endDate = yearMonth.plusMonths(1).atDay(1);
+
+        return expenseRepository.findByOwnerIdAndExpenseDateBetween(userId, startDate, endDate)
                 .stream().map(ExpenseResponse::from).toList();
     }
 

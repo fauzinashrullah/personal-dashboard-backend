@@ -21,8 +21,8 @@ public class ExpenseController {
     private final ExpenseService expenseService;
 
     @GetMapping
-    public ResponseEntity<List<ExpenseResponse>> getExpenses(@AuthenticationPrincipal UserPrincipal principal) {
-        return ResponseEntity.ok(expenseService.getExpenses(principal.getId()));
+    public ResponseEntity<List<ExpenseResponse>> getExpenses(@AuthenticationPrincipal UserPrincipal principal, @RequestParam int year, @RequestParam int month) {
+        return ResponseEntity.ok(expenseService.getExpenses(principal.getId(), year, month));
     }
 
     @GetMapping("/{id}")
