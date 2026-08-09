@@ -30,14 +30,13 @@ public class ExpenseResponse {
     public static ExpenseResponse from(Expense expense) {
         BigDecimal unitPrice = BigDecimal.ZERO;
 
-    if (expense.getQuantity() != null && expense.getQuantity() > 0) {
-        unitPrice = expense.getAmount()
-                .divide(
-                        BigDecimal.valueOf(expense.getQuantity()),
-                        2,
-                        RoundingMode.HALF_UP
-                );
-    }
+        if (expense.getQuantity() != null && expense.getQuantity() > 0) {
+            unitPrice = expense.getAmount()
+                    .divide(
+                            BigDecimal.valueOf(expense.getQuantity()),
+                            2,
+                            RoundingMode.HALF_UP);
+        }
         return ExpenseResponse.builder()
                 .id(expense.getId())
                 .title(expense.getTitle())
@@ -51,5 +50,5 @@ public class ExpenseResponse {
                 .updatedAt(expense.getUpdatedAt())
                 .build();
     }
-    
+
 }

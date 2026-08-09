@@ -3,8 +3,10 @@ package com.dashboard.personal.service;
 import com.dashboard.personal.dto.auth.AuthResponse;
 import com.dashboard.personal.dto.auth.LoginRequest;
 import com.dashboard.personal.dto.auth.RegisterRequest;
+import com.dashboard.personal.entity.CategoryLimit;
 import com.dashboard.personal.entity.User;
 import com.dashboard.personal.exception.BadRequestException;
+import com.dashboard.personal.repository.CategoryLimitRepository;
 import com.dashboard.personal.repository.UserRepository;
 import com.dashboard.personal.security.JwtService;
 import com.dashboard.personal.security.UserPrincipal;
@@ -15,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.Set;
 
 @Service
@@ -25,6 +28,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final CategoryLimitRepository limitRepository;
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
@@ -44,6 +48,16 @@ public class AuthService {
                 .build();
 
         User saved = userRepository.save(user);
+
+        for(CategoryLimit.Category category: CategoryLimit.Category.values()){
+            CategoryLimit limit = CategoryLimit.builder()
+                .owner(user)
+                .category(category)
+                .monthlyLimit(BigDecimal.ZERO)
+                .build();
+            limitRepository.save(limit);
+        }
+
         UserPrincipal principal = new UserPrincipal(saved);
         String token = jwtService.generateToken(principal);
 

@@ -25,8 +25,6 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
 
-        System.out.println("LOGIN HIT");
-        System.out.println("username = " + request.getUsername());
         return ResponseEntity.ok(authService.login(request));
     }
 }

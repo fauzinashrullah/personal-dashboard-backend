@@ -1,0 +1,39 @@
+package com.dashboard.personal.controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.dashboard.personal.dto.dashboard.CategoryLimitResponse;
+import com.dashboard.personal.security.UserPrincipal;
+import com.dashboard.personal.service.DashboardService;
+
+import lombok.RequiredArgsConstructor;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+
+
+
+@RestController
+@RequestMapping("/api/dashboard")
+@RequiredArgsConstructor
+public class DashboardController {
+    private final DashboardService dashboardService;
+
+    @GetMapping("/limit")
+    public ResponseEntity<List<CategoryLimitResponse>> getLimits(@AuthenticationPrincipal UserPrincipal principal ) {
+        return ResponseEntity.ok(dashboardService.getCategoryLimits(principal.getId()));
+    }
+    
+    @PutMapping("/limit/{id}")
+    public ResponseEntity<CategoryLimitResponse> updateLimit(@PathVariable Long id, @RequestBody BigDecimal monthlyLimit, @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(dashboardService.updateLimit(principal.getId(), id, monthlyLimit));
+    }
+}
