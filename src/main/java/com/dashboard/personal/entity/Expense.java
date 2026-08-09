@@ -42,7 +42,7 @@ public class Expense {
     @Column(nullable = false, length = 20)
     private Category category;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "expense_date")
     private LocalDate expenseDate;
 
     @Builder.Default

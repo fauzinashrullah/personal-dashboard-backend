@@ -1,5 +1,6 @@
 package com.dashboard.personal.repository;
 
+import com.dashboard.personal.dto.dashboard.CategorySpent;
 import com.dashboard.personal.dto.dashboard.MonthlyExpenseSummary;
 import com.dashboard.personal.entity.Expense;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -37,4 +38,16 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
             month
             """, nativeQuery = true)
     List<MonthlyExpenseSummary> findMonthlySummary(Long ownerId, LocalDate startDate, LocalDate endDate);
+
+    @Query(value = """
+            SELECT e.category AS category,
+                SUM(e.amount) AS spent
+            FROM expense e
+            WHERE e.owner_id = :ownerId
+            AND e.expense_date >= :startDate
+            AND e.expense_date < :endDate
+            GROUP BY e.category
+            """, nativeQuery = true)
+    List<CategorySpent> findCategorySpent(Long ownerId, LocalDate startDate, LocalDate endDate);
+
 }

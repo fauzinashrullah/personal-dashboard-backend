@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import com.dashboard.personal.entity.CategoryLimit;
+import com.dashboard.personal.entity.Expense;
 import com.dashboard.personal.entity.User;
 import com.dashboard.personal.repository.CategoryLimitRepository;
 import com.dashboard.personal.repository.UserRepository;
@@ -25,7 +26,7 @@ public class CategoryLimitInitializer {
         List<User> users = userRepository.findAll();
 
         for(User user : users){
-            for(CategoryLimit.Category category : CategoryLimit.Category.values()){
+            for(Expense.Category category : Expense.Category.values()){
 
                 if(!limitRepository.existsByOwnerIdAndCategory(user.getId(), category)){
                     CategoryLimit limit = CategoryLimit.builder()

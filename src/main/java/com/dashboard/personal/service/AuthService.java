@@ -4,6 +4,7 @@ import com.dashboard.personal.dto.auth.AuthResponse;
 import com.dashboard.personal.dto.auth.LoginRequest;
 import com.dashboard.personal.dto.auth.RegisterRequest;
 import com.dashboard.personal.entity.CategoryLimit;
+import com.dashboard.personal.entity.Expense;
 import com.dashboard.personal.entity.User;
 import com.dashboard.personal.exception.BadRequestException;
 import com.dashboard.personal.repository.CategoryLimitRepository;
@@ -49,7 +50,7 @@ public class AuthService {
 
         User saved = userRepository.save(user);
 
-        for(CategoryLimit.Category category: CategoryLimit.Category.values()){
+        for(Expense.Category category: Expense.Category.values()){
             CategoryLimit limit = CategoryLimit.builder()
                 .owner(user)
                 .category(category)

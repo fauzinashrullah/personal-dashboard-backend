@@ -31,11 +31,8 @@ public class CategoryLimit {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 200)
-    private Category category;
+    private Expense.Category category;
 
     @Column(nullable = false, length = 200, name = "monthly_limit")
     private BigDecimal monthlyLimit;
-
-    public enum Category { KEBUTUHAN, MAKAN, JAJAN, HIGH_VALUE, WEARABLE, HOUSEHOLD, OPERASIONAL, MAINTENANCE, MODIFIKASI }
-
 }
