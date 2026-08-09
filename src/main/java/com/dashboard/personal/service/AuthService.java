@@ -79,8 +79,6 @@ public class AuthService {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new BadRequestException("Invalid username or password"));
 
-                System.out.println("USER FOUND = " + user.getUsername());
-
         UserPrincipal principal = new UserPrincipal(user);
         String token = jwtService.generateToken(principal);
 

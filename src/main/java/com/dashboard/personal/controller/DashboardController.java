@@ -35,7 +35,7 @@ public class DashboardController {
         return ResponseEntity.ok(dashboardService.getCategoryLimits(principal.getId()));
     }
     
-    @PutMapping("/limit/{id}")
+    @PutMapping("/category-limits/{id}")
     public ResponseEntity<CategoryLimitSummaryResponse> updateLimit(@PathVariable Long id, @RequestBody BigDecimal monthlyLimit, @AuthenticationPrincipal UserPrincipal principal) {
         return ResponseEntity.ok(dashboardService.updateLimit(principal.getId(), id, monthlyLimit));
     }

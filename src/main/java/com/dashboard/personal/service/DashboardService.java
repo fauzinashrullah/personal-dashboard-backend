@@ -47,6 +47,7 @@ public class DashboardService {
         return categoryLimitRepository.findByOwnerId(ownerId)
                 .stream()
                 .map(limit -> new CategoryLimitSummaryResponse(
+                    limit.getId(),
                     limit.getCategory(),
                     limit.getMonthlyLimit(),
                     spentMap.getOrDefault(
@@ -61,7 +62,7 @@ public class DashboardService {
         CategoryLimit categoryLimit = findOwnedLimit(ownerId, limitId);
         categoryLimit.setMonthlyLimit(request);
         categoryLimitRepository.save(categoryLimit);
-        return new CategoryLimitSummaryResponse(categoryLimit.getCategory(), categoryLimit.getMonthlyLimit(), BigDecimal.ZERO);
+        return new CategoryLimitSummaryResponse(categoryLimit.getId(), categoryLimit.getCategory(), categoryLimit.getMonthlyLimit(), BigDecimal.ZERO);
     }
 
     @Transactional(readOnly = true)
